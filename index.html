@@ -47,12 +47,12 @@
   --btn-shadow:0 6px 16px rgba(91,107,79,0.35);
 }
 *{box-sizing:border-box;}
-html{scroll-padding-top:env(safe-area-inset-top,0px);}
-body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); min-height:100%;}
+html{scroll-padding-top:env(safe-area-inset-top,0px); background:var(--bg);}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); padding-bottom:env(safe-area-inset-bottom,0px); min-height:100%;}
 .topbar{padding:18px 20px 10px; padding-top:calc(18px + env(safe-area-inset-top,0px)); position:sticky; top:0; background:var(--bg); z-index:5; border-bottom:1px solid var(--line);}
 .topbar h1{font-family:var(--serif); font-weight:600; font-size:22px; margin:0;}
 main{padding:16px 16px 90px; max-width:520px; margin:0 auto;}
-.card{background:var(--surface); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid var(--glass-border); border-radius:20px; padding:18px; box-shadow:var(--glass-shadow);}
+.card{background:var(--surface); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--glass-border); border-radius:20px; padding:18px; box-shadow:var(--glass-shadow);}
 .hero{margin-bottom:16px;}
 .month-nav{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
 .month-nav button{background:none; border:1px solid var(--line); border-radius:8px; width:34px; height:34px; font-size:16px; color:var(--ink); cursor:pointer;}
@@ -127,7 +127,7 @@ form.mini .actions{display:flex; gap:8px;}
 .menu button{min-height:44px;}
 .due-actions{display:flex; gap:6px;}
 .menu-wrap{position:relative; flex-shrink:0;}
-.menu{position:absolute; right:0; top:30px; background:var(--surface); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid var(--glass-border); border-radius:12px; box-shadow:var(--glass-shadow); z-index:10; overflow:hidden; transform-origin:top right; animation:menuPop .18s cubic-bezier(.3,1.4,.4,1) both;}
+.menu{position:absolute; right:0; top:30px; background:var(--surface); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--glass-border); border-radius:12px; box-shadow:var(--glass-shadow); z-index:10; overflow:hidden; transform-origin:top right; animation:menuPop .18s cubic-bezier(.3,1.4,.4,1) both;}
 @keyframes menuPop{0%{opacity:0; transform:scale(.6) translateY(-8px);}100%{opacity:1; transform:scale(1) translateY(0);}}
 @keyframes checkPop{0%{transform:scale(0);}60%{transform:scale(1.3);}100%{transform:scale(1);}}
 .menu button{display:block; width:100%; white-space:nowrap; padding:10px 14px; background:none; border:none; text-align:left; font-size:13px; color:var(--ink); cursor:pointer;}
@@ -171,7 +171,7 @@ form.mini .actions{display:flex; gap:8px;}
 .check-box{display:inline-block; width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line); background:var(--surface); flex-shrink:0; position:relative; transition:background .15s, border-color .15s;}
 .check-native:checked + .check-box{background:var(--accent); border-color:var(--accent);}
 .check-native:checked + .check-box::after{content:''; position:absolute; left:6px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);}
-.popover{position:absolute; right:0; top:38px; background:var(--surface); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid var(--glass-border); border-radius:16px; box-shadow:var(--glass-shadow); z-index:20; padding:14px; width:230px; transform-origin:top right; animation:menuPop .2s cubic-bezier(.3,1.4,.4,1) both;}
+.popover{position:absolute; right:0; top:38px; background:var(--surface); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--glass-border); border-radius:16px; box-shadow:var(--glass-shadow); z-index:20; padding:14px; width:230px; transform-origin:top right; animation:menuPop .2s cubic-bezier(.3,1.4,.4,1) both;}
 .popover label{display:block; font-size:12px; color:var(--sub); margin-bottom:6px;}
 .popover input{width:100%; padding:8px 9px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--ink); font-size:14px; margin-bottom:10px; font-family:var(--sans);}
 .tabbar{position:fixed; bottom:0; left:0; right:0; height:72px; padding-bottom:env(safe-area-inset-bottom,0px); z-index:5; background:none; border:none; display:block;}
@@ -187,12 +187,13 @@ form.mini .actions{display:flex; gap:8px;}
 /* New floating pill tabbar */
 .tabbar-wave, .tabbar-row, .tab-icon{display:none;}
 .tabbar{position:fixed; left:16px; right:16px; bottom:18px; height:62px; border-radius:999px;
-  background:var(--surface); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  background:var(--surface); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   border:1px solid var(--glass-border); box-shadow:var(--glass-shadow);
-  display:flex; align-items:center; justify-content:space-evenly; padding:0 6px; z-index:5;}
+  display:flex; align-items:center; justify-content:space-evenly; padding:0 6px; z-index:5;
+  transform:translateZ(0); will-change:transform;}
 .tab{flex:0 1 auto; background:none; border:none; display:flex; align-items:center; gap:6px;
   height:44px; padding:0 11px; border-radius:999px; color:var(--sub); font-family:var(--sans);
-  cursor:pointer; transition:all .2s ease;}
+  cursor:pointer; transition:background-color .2s ease, color .2s ease;}
 .tab.active{background:var(--accent-soft); color:var(--accent);}
 .tab .tab-pic{width:20px; height:20px; object-fit:contain; flex-shrink:0;}
 .tab .tab-pic.icon-dark{display:none;}
@@ -203,17 +204,17 @@ form.mini .actions{display:flex; gap:8px;}
 :root[data-theme="dark"] .tab .tab-pic.icon-light{display:none;}
 :root[data-theme="dark"] .tab .tab-pic.icon-dark{display:block;}
 .tab-label{margin:0; font-size:12px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap; display:none;}
-.tab.active .tab-label{display:inline;}
+.tab.active .tab-label{display:none;}
 main{padding-bottom:118px;}
 
 /* Settings screen */
 .settings-screen{position:fixed; inset:0; background:var(--bg); z-index:30; overflow-y:auto; padding:calc(18px + env(safe-area-inset-top,0px)) 20px 40px;}
 .settings-head{display:flex; align-items:center; gap:14px; margin-bottom:22px;}
-.settings-back{width:36px; height:36px; border-radius:999px; background:var(--surface); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;}
+.settings-back{width:36px; height:36px; border-radius:999px; background:var(--surface); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;}
 .settings-head h2{margin:0; font-size:20px; font-weight:800; font-family:var(--sans);}
 .settings-group{margin-bottom:22px;}
 .settings-label{font-size:12px; font-weight:700; color:var(--sub); text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px 4px;}
-.settings-card{background:var(--surface); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); border-radius:18px; padding:4px 16px;}
+.settings-card{background:var(--surface); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); border-radius:18px; padding:4px 16px;}
 .settings-card.pad{padding:16px;}
 .settings-row{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
 .settings-row + .settings-row{border-top:1px solid var(--line);}
@@ -1143,6 +1144,8 @@ function switchTab(newTab, direction){
   contentEl.style.position = 'relative';
   contentEl.style.margin = '0';
   contentEl.style.zIndex = '2';
+  contentEl.style.willChange = 'transform';
+  clone.style.willChange = 'transform';
   contentEl.style.transform = `translateX(${direction*100}%)`;
   contentEl.style.transition = 'none';
   tab = newTab;
@@ -1163,6 +1166,7 @@ function switchTab(newTab, direction){
     contentEl.style.zIndex = '';
     contentEl.style.transform = '';
     contentEl.style.transition = '';
+    contentEl.style.willChange = '';
     tabAnimating = false;
   }, 320);
 }
