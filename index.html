@@ -191,8 +191,8 @@ form.mini .actions{display:flex; gap:8px;}
   border:1px solid var(--glass-border); box-shadow:var(--glass-shadow);
   display:flex; align-items:center; justify-content:space-evenly; padding:0 6px; z-index:5;
   transform:translateZ(0); will-change:transform;}
-.tab{flex:0 1 auto; background:none; border:none; display:flex; align-items:center; gap:6px;
-  height:44px; padding:0 11px; border-radius:999px; color:var(--sub); font-family:var(--sans);
+.tab{flex:0 1 auto; background:none; border:none; display:flex; align-items:center; justify-content:center; gap:6px;
+  height:44px; min-width:48px; padding:0 11px; border-radius:999px; color:var(--sub); font-family:var(--sans);
   cursor:pointer; transition:background-color .2s ease, color .2s ease;}
 .tab.active{background:var(--accent-soft); color:var(--accent);}
 .tab .tab-pic{width:20px; height:20px; object-fit:contain; flex-shrink:0;}
