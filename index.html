@@ -76,7 +76,7 @@ main{padding:4px 16px 128px; max-width:520px; margin:0 auto;}
 .cat-section{display:flex; align-items:center; gap:4px;}
 .empty{text-align:center; padding:34px 16px; color:var(--sub); font-size:14px; line-height:1.5; font-weight:300;}
 .empty strong{display:block; color:var(--ink); font-family:var(--sans); font-size:17px; margin-bottom:4px; font-weight:600;}
-.fab-row{display:flex; justify-content:flex-end; gap:8px; margin:0 0 14px; flex-wrap:wrap;}
+.fab-row{display:none;}
 .btn{background:linear-gradient(160deg,var(--accent-2),var(--accent)); color:#fff; border:none; border-radius:15px; padding:13px 18px; font-size:15px; font-weight:600; cursor:pointer; font-family:var(--sans); box-shadow:var(--btn-shadow);}
 .btn:active{transform:scale(.99);}
 .btn.secondary{background:var(--surface); color:var(--accent); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow);}
@@ -164,6 +164,11 @@ form.mini .actions{display:flex; gap:10px;}
 .check-box{display:inline-block; width:20px; height:20px; border-radius:6px; border:1.5px solid var(--glass-border); background:rgba(255,255,255,0.5); flex-shrink:0; position:relative; transition:background .15s, border-color .15s;}
 .check-native:checked + .check-box{background:var(--accent); border-color:var(--accent);}
 .check-native:checked + .check-box::after{content:''; position:absolute; left:6px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);}
+
+.rowclick{cursor:pointer;}
+.row-chev{width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.45); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-left:2px;}
+.row-chev svg{width:14px; height:14px; stroke:var(--sub);}
+.btn-del-link{display:block; width:100%; margin-top:14px; padding:12px; border:none; background:none; color:var(--warn); font-family:var(--sans); font-size:14px; font-weight:500; cursor:pointer;}
 
 /* ===== Barre du bas : FAB + indicateur glissant ===== */
 .tabbar{position:fixed; left:16px; right:16px; bottom:16px; height:62px; border-radius:999px;
@@ -801,6 +806,7 @@ function chargeForm(c){
       <button type="submit" class="btn">${c?'Enregistrer':'Ajouter'}</button>
       <button type="button" class="btn secondary" onclick="cancelCharge()">Annuler</button>
     </div>
+    ${c?`<button type="button" class="btn-del-link" onclick="deleteCharge('${c.id}')">Supprimer cette charge</button>`:''}
   </form>`;
 }
 function toggleMoisField(){ document.getElementById('f-mois-wrap').style.display = document.getElementById('f-frequence').value==='annuel' ? '' : 'none'; }
@@ -855,17 +861,14 @@ function renderCharges(){
     const menuKey = 'chargerow_'+c.id;
     const menuOpen = openMenuFor===menuKey;
     const row = `
-    <div class="row">
+    <div class="row rowclick" onclick="startEditCharge('${c.id}')">
       ${c.jour?`<div class="day-badge">${String(c.jour).padStart(2,'0')}</div>`:''}
       <div class="row-main">
         <div class="row-name">${escapeHtml(c.nom)}</div>
         <div class="row-sub">${c.frequence==='annuel'?('chaque '+MOIS[c.mois-1]):'chaque mois'}</div>
       </div>
       <div class="row-amount">${fmt(c.montant)}</div>
-      <div class="menu-wrap">
-        <button class="icon-btn ghost" onclick="toggleMenu('${menuKey}')">⋮</button>
-        ${menuOpen ? `<div class="menu"><button onclick="startEditCharge('${c.id}')">Modifier</button><button onclick="deleteCharge('${c.id}')">Supprimer</button></div>` : ''}
-      </div>
+      <div class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
     </div>`;
     return row;
   };
@@ -909,7 +912,7 @@ function cancelCharge(){ editingCharge=null; closeSheet(); }
 function deleteCharge(id){
   askConfirm('Supprimer cette charge ?', ()=>{
     state.charges = state.charges.filter(c=>c.id!==id);
-    openMenuFor=null; save(); render();
+    openMenuFor=null; save(); closeSheet(); render();
   });
 }
 function submitCharge(ev){
@@ -941,6 +944,7 @@ function epargneMensuelForm(ep){
       <button type="submit" class="btn">${ep?'Enregistrer':'Ajouter'}</button>
       <button type="button" class="btn secondary" onclick="cancelEpargneMensuel()">Annuler</button>
     </div>
+    ${ep?`<button type="button" class="btn-del-link" onclick="deleteCharge('${ep.id}')">Supprimer</button>`:''}
   </form>`;
 }
 function newEpargneMensuel(){ editingEpargne=null; openSheet('Épargne mensuelle', epargneMensuelForm(null)); }
@@ -972,6 +976,7 @@ function epargneExceptForm(ep){
       <button type="submit" class="btn">${ep?'Enregistrer':'Ajouter'}</button>
       <button type="button" class="btn secondary" onclick="cancelEpargneExcept()">Annuler</button>
     </div>
+    ${ep?`<button type="button" class="btn-del-link" onclick="deleteCharge('${ep.id}')">Supprimer</button>`:''}
   </form>`;
 }
 function newEpargneExcept(){ editingEpargne=null; openSheet('Épargne ponctuelle', epargneExceptForm(null)); }
@@ -1007,17 +1012,14 @@ function renderEpargne(){
     const menuKey = 'epargnerow_'+e.id;
     const menuOpen = openMenuFor===menuKey;
     const row = `
-    <div class="row">
+    <div class="row rowclick" onclick="${editFn}('${e.id}')">
       ${e.jour?`<div class="day-badge">${String(e.jour).padStart(2,'0')}</div>`:''}
       <div class="row-main">
         <div class="row-name">${escapeHtml(e.nom)}</div>
         <div class="row-sub">${escapeHtml(e.typeEpargne||'Autre')}${e.frequence==='unique' ? (' · '+MOIS[+e.moisUnique.split('-')[1]-1]+' '+e.moisUnique.split('-')[0]) : ' · chaque mois'}</div>
       </div>
       <div class="row-amount">${fmt(e.montant)}</div>
-      <div class="menu-wrap">
-        <button class="icon-btn ghost" onclick="toggleMenu('${menuKey}')">⋮</button>
-        ${menuOpen ? `<div class="menu"><button onclick="${editFn}('${e.id}')">Modifier</button><button onclick="deleteCharge('${e.id}')">Supprimer</button></div>` : ''}
-      </div>
+      <div class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
     </div>`;
     return row;
   };
@@ -1066,6 +1068,7 @@ function exceptForm(e){
       <button type="submit" class="btn">${e?'Enregistrer':'Ajouter'}</button>
       <button type="button" class="btn secondary" onclick="cancelExcept()">Annuler</button>
     </div>
+    ${e?`<button type="button" class="btn-del-link" onclick="deleteExcept('${e.id}')">Supprimer cette dépense</button>`:''}
   </form>`;
 }
 function renderExcept(){
@@ -1082,7 +1085,7 @@ function renderExcept(){
     const menuKey = 'exceptrow_'+e.id;
     const menuOpen = openMenuFor===menuKey;
     const row = `
-    <div class="row">
+    <div class="row rowclick" onclick="editExcept('${e.id}')">
       ${e.jour?`<div class="day-badge">${String(e.jour).padStart(2,'0')}</div>`:''}
       <div class="row-main">
         <div class="row-name">${escapeHtml(e.nom)}</div>
@@ -1090,10 +1093,7 @@ function renderExcept(){
       </div>
       <span class="tag ${e.status==='actif'?'':'warn'}">${e.status==='actif'?('mois '+(e.offset+1)+'/'+e.duree):e.status}</span>
       <div class="row-amount">${fmt(e.montant)}</div>
-      <div class="menu-wrap">
-        <button class="icon-btn ghost" onclick="toggleMenu('${menuKey}')">⋮</button>
-        ${menuOpen ? `<div class="menu"><button onclick="editExcept('${e.id}')">Modifier</button><button onclick="deleteExcept('${e.id}')">Supprimer</button></div>` : ''}
-      </div>
+      <div class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
     </div>`;
     const inline = (editingExcept && editingExcept.id===e.id) ? exceptForm(editingExcept) : '';
     return row + inline;
@@ -1129,7 +1129,7 @@ function cancelExcept(){ editingExcept=null; closeSheet(); }
 function deleteExcept(id){
   askConfirm('Supprimer cette dépense ?', ()=>{
     state.exceptionnelles = state.exceptionnelles.filter(e=>e.id!==id);
-    save(); renderExcept();
+    save(); closeSheet(); render();
   });
 }
 function submitExcept(ev){
@@ -1162,13 +1162,15 @@ function closeSheet(){
 }
 function openHub(){
   const item=(fn,color,title,sub,svg)=>`<div class="hub-card" onclick="${fn}"><div class="hic" style="background:${color}">${svg}</div><div><div class="h1">${title}</div><div class="h2">${sub}</div></div></div>`;
+  const epSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3v6M8 7l4-4 4 4M5 13h14v7H5z"/></svg>';
   const html=`<div class="hub-grid">`+
-    item('newCharge()','var(--accent)','Charge','Dépense récurrente','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7h18v11H3zM3 11h18"/></svg>')+
+    item('newCharge()','var(--accent)','Charge','DÃ©pense rÃ©currente','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7h18v11H3zM3 11h18"/></svg>')+
     item('newExcept()','#f2c230','Exceptionnel','Sur plusieurs mois','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg>')+
-    item('newEpargneMensuel()','#5bb54e','Épargne','Versement mensuel','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3v6M8 7l4-4 4 4M5 13h14v7H5z"/></svg>')+
+    item('newEpargneMensuel()','#5bb54e','Ãpargne mensuelle','Chaque mois',epSvg)+
+    item('newEpargneExcept()','#5bb54e','Ãpargne ponctuelle','Versement unique',epSvg)+
     item('openRevenu()','var(--accent-2)','Revenu','Salaire / ponctuel','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 1v22M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>')+
-    `</div>`+
-    `<div class="hub-card wide" style="margin-top:12px" onclick="newCategory()"><div class="hic" style="background:#7a8aa0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><div class="h1">Nouvelle catégorie</div><div class="h2">Regrouper tes charges</div></div></div>`;
+    item('newCategory()','#7a8aa0','CatÃ©gorie','Regrouper tes charges','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>')+
+    `</div>`;
   openSheet('Ajouter', html);
 }
 function revenuForm(){
